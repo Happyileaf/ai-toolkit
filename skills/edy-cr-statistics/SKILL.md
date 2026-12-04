@@ -43,7 +43,7 @@ description: EDY 公司内部 CR 统计分析技能，解析 CR 系统 CURL 请�
 5. **汇总与校验**：合并全部页面，按 CR 唯一 ID 去重，记录原始/去重数量、成功页数，校验实际数量与接口声明总量。统一数据模型见 [references/data-schema.md](references/data-schema.md)。
 6. **选择统计指标**：由 Statistics Dispatcher 根据用户需求选择模块；第一期只注册 average-score。注册与扩展规范见 [references/statistics-spec.md](references/statistics-spec.md)。
 7. **计算平均分**：按 [modules/average-score/SPEC.md](modules/average-score/SPEC.md) 校验评分有效性并计算平均分。
-8. **生成报告**：输出统计结果、统计条件、数据完整性和计算口径。格式见 [references/report-format.md](references/report-format.md)。
+8. **生成报告**：输出统计结果、查询条件与统计范围、数据完整性和计算口径。格式见 [references/report-format.md](references/report-format.md)。
 
 整体分层架构与模块职责见 [references/architecture.md](references/architecture.md)。
 
@@ -93,7 +93,7 @@ description: EDY 公司内部 CR 统计分析技能，解析 CR 系统 CURL 请�
 - 已按 CR 唯一 ID 去重，并记录原始与去重数量。
 - 数据完整性状态有明确依据；不完整时未输出全量平均分结论。
 - 缺失和非数字评分未错误参与计算，无效数量已记录。
-- 报告包含统计条件、计算结果、完整性信息和计算口径。
+- 报告包含查询条件与统计范围、计算结果、完整性信息和计算口径，读者无需回溯 CURL 即可明确数据统计边界。
 - 日志与报告不含任何认证敏感信息。
 
 ## 8. 参考索引
