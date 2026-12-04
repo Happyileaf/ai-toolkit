@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- 新增 edy-cr-statistics：EDY 内部 CR 统计分析技能，支持 CURL 解析、自动分页、数据汇总去重与完整性校验，第一期实现 CR 平均分统计，并预留统计指标扩展架构。
 - 将 frontend-requirement-analysis 的主入口、执行规范、分析模板和输出模板统一改为中文表达；保留 Skill 标识、字段名、枚举值、代码标识及必要专业术语的英文形式。
 - 完成 frontend-requirement-analysis：基于 OpenAI 官方 skill-creator 流程完善执行工作流、references、分析与输出模板、三层追溯和质量检查；从设计阶段升级为可用版本。
 - 新增 technical-content-sanitizer：统一审查研发资料中的敏感信息，支持仅脱敏、脱敏并重构技术博客、仅审计三种模式；包含风险评估、组合风险、名称映射、技术事实保护、最终复审和标准化报告模板。

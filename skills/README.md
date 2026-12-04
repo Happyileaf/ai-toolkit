@@ -29,3 +29,4 @@
 - 技能执行逻辑
 - 使用示例
 - frontend-lite-defect-validator/ - 对已有前端潜在缺陷清单逐项核实并输出一一对应的确认报告
+- edy-cr-statistics/ - EDY 内部 CR 统计分析技能，自动解析 CURL、分页采集并统计 CR 平均分

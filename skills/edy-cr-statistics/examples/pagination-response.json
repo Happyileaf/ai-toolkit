@@ -1,0 +1,19 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "list": [
+      { "id": "CR-001", "title": "feat: 登录模块改造", "score": 90 },
+      { "id": "CR-002", "title": "fix: 列表分页异常", "score": 85 },
+      { "id": "CR-003", "title": "refactor: 请求封装", "score": null },
+      { "id": "CR-004", "title": "chore: 依赖升级", "score": "N/A" }
+    ],
+    "pagination": {
+      "page": 1,
+      "size": 100,
+      "totalPages": 3,
+      "total": 256,
+      "hasNext": true
+    }
+  }
+}
