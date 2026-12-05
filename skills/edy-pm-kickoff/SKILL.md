@@ -68,10 +68,10 @@ git config user.name
 3. 防重复：列出目标目录，确认不存在同名技术文档：
 
 ```bash
-dws drive list --folder <T.target.folderId> --workspace <T.target.workspaceId> --limit 100 -y
+dws drive list --folder <T.target.folderId> --workspace <T.target.workspaceId> --limit 50 -y
 ```
 
-若已存在同名节点，停止并提示用户，避免重复复制。
+接口单页上限为 50；若返回 `hasMore: true`，带 `--cursor` 翻页继续比对，直到确认全量节点。若已存在同名节点，停止并提示用户，避免重复复制。
 
 ### 步骤 2：创建技术方案文档（外层）
 
