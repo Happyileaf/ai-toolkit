@@ -1,0 +1,51 @@
+{
+  "workspaceId": "WO4GjQe064dMwmDR",
+  "targetFolderId": "mExel2BLV54XEy1EC72RDwv4Wgk9rpMq",
+  "templates": {
+    "requirement": {
+      "label": "需求",
+      "aliases": ["需求", "feature", "feat", "story"],
+      "branchType": "feature",
+      "techDoc": {
+        "nodeId": "G1DKw2zgV2RXqyYqUd79neyyVB5r9YAn",
+        "extension": "adoc",
+        "placeholders": {
+          "title": "PRJC4P7-3485 动销前端重构",
+          "link": "https://pm.edianzu.cn/edianyun/browse/PRJC4P7-3485/"
+        }
+      },
+      "workHourSheet": {
+        "nodeId": "AR4GpnMqJzMLqY6qfb6Q3OzQVKe0xjE3",
+        "extension": "axls",
+        "sheetId": "kgqie6hm",
+        "titleCell": "A1",
+        "linkCell": "A2"
+      }
+    },
+    "bug": {
+      "label": "缺陷",
+      "aliases": ["缺陷", "bug", "bugfix", "defect", "故障"],
+      "branchType": "bugfix",
+      "techDoc": {
+        "nodeId": "amweZ92PV6vZAynACRP6YoMgVxEKBD6p",
+        "extension": "adoc",
+        "placeholders": {
+          "title": "PRJC4RW-1000028640 集团账户发起签约没有链接",
+          "link": "https://pm.edianzu.cn/edianyun/browse/PRJC4RW-1000028640/"
+        }
+      },
+      "workHourSheet": {
+        "nodeId": "AR4GpnMqJzMLqY6qfb6Q3OzQVKe0xjE3",
+        "extension": "axls",
+        "sheetId": "kgqie6hm",
+        "titleCell": "A1",
+        "linkCell": "A2"
+      }
+    }
+  },
+  "branch": {
+    "preset": "edy",
+    "generatorScript": "../git-branch-name-generator/scripts/generate-branch-name.mjs",
+    "descriptionMaxWords": 5
+  }
+}
