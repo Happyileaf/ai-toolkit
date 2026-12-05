@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Type Generator IR",
+  "type": "object",
+  "required": ["version", "source", "apis", "diagnostics"],
+  "properties": {
+    "version": { "const": 1 },
+    "source": { "type": "string" },
+    "apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "method", "path", "responses"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "method": { "type": "string" },
+          "path": { "type": "string" },
+          "description": { "type": "string" },
+          "request": { "type": "object" },
+          "responses": { "type": "array" },
+          "source": { "$ref": "#/$defs/sourceLocation" }
+        }
+      }
+    },
+    "diagnostics": { "type": "array" }
+  },
+  "$defs": {
+    "constraint": {
+      "oneOf": [
+        { "type": "object", "required": ["status", "value"], "properties": { "status": { "const": "known" }, "value": {} } },
+        { "type": "object", "required": ["status", "reason"], "properties": { "status": { "const": "unknown" }, "reason": { "type": "string" } } }
+      ]
+    },
+    "sourceLocation": {
+      "type": "object",
+      "required": ["document"],
+      "properties": { "document": { "type": "string" }, "location": { "type": "string" } }
+    },
+    "typeDefinition": {
+      "oneOf": [
+        { "type": "object", "required": ["kind"], "properties": { "kind": { "enum": ["string", "integer", "number"] }, "format": { "type": "string" } } },
+        { "type": "object", "required": ["kind"], "properties": { "kind": { "enum": ["boolean", "null"] } } },
+        { "type": "object", "required": ["kind", "items"], "properties": { "kind": { "const": "array" }, "items": { "$ref": "#/$defs/typeDefinition" } } },
+        { "type": "object", "required": ["kind", "properties"], "properties": { "kind": { "const": "object" }, "properties": { "type": "array" } } },
+        { "type": "object", "required": ["kind", "value"], "properties": { "kind": { "const": "dictionary" }, "value": { "$ref": "#/$defs/typeDefinition" } } },
+        { "type": "object", "required": ["kind", "values"], "properties": { "kind": { "const": "enum" }, "values": { "type": "array" } } },
+        { "type": "object", "required": ["kind", "types"], "properties": { "kind": { "enum": ["union", "intersection"] }, "types": { "type": "array", "items": { "$ref": "#/$defs/typeDefinition" } } } },
+        { "type": "object", "required": ["kind", "reason"], "properties": { "kind": { "const": "unknown" }, "reason": { "type": "string" } } }
+      ]
+    }
+  }
+}

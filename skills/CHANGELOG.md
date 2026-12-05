@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- 新增 api-type-generator：实现 OpenAPI 3.x JSON/YAML 到统一 IR、独立自包含 TypeScript 类型及原生 Fetch 请求函数的 P0 转换闭环，提供 IR/TypeScript 校验和 smoke test；增量更新与非 OpenAPI 解析列为后续能力。
 - 新增 edy-cr-statistics：EDY 内部 CR 统计分析技能，支持 CURL 解析、自动分页、数据汇总去重与完整性校验，第一期实现 CR 平均分统计，并预留统计指标扩展架构。
 - 将 frontend-requirement-analysis 的主入口、执行规范、分析模板和输出模板统一改为中文表达；保留 Skill 标识、字段名、枚举值、代码标识及必要专业术语的英文形式。
 - 完成 frontend-requirement-analysis：基于 OpenAI 官方 skill-creator 流程完善执行工作流、references、分析与输出模板、三层追溯和质量检查；从设计阶段升级为可用版本。
