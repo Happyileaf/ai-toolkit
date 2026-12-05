@@ -254,6 +254,7 @@ function run() {
     const out = option('--out') ?? 'api-types';
     fs.mkdirSync(out, { recursive: true });
     const used = new Set();
+    const exports = [];
     for (const api of ir.apis) {
       let name = fileName(api);
       if (used.has(name)) {
@@ -261,9 +262,10 @@ function run() {
         name = name.replace(/\.ts$/, `-${suffix}.ts`);
       }
       used.add(name);
+      exports.push(name.replace(/\\.ts$/, ''));
       fs.writeFileSync(path.join(out, name), renderApi(api));
     }
-    fs.writeFileSync(path.join(out, 'index.ts'), ir.apis.map(api => `export * from './${[...used].shift()}';`).join('\n') + '\n');
+    fs.writeFileSync(path.join(out, 'index.ts'), exports.map(name => `export * from './${name}';`).join('\n') + '\n');
     console.log(`Generated ${ir.apis.length} API file(s) in ${out}`);
     return;
   }
