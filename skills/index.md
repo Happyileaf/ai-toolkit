@@ -16,3 +16,4 @@
 | SKILL-010 | Frontend Lite Defect Guard | [frontend-lite-defect-guard/SKILL.md](./frontend-lite-defect-guard/SKILL.md) | active | 无 | 识别并安全修复前端常见小型缺陷，默认先完成检查并报告，再经确认修复 |
 | SKILL-011 | Frontend Lite Defect Validator | [frontend-lite-defect-validator/SKILL.md](./frontend-lite-defect-validator/SKILL.md) | active | 无 | 对已有前端潜在缺陷清单进行独立、逐项核实，过滤有充分反证的误报，并输出严格一一对应的确认报告 |
 | SKILL-012 | EDY CR Statistics | [edy-cr-statistics/SKILL.md](./edy-cr-statistics/SKILL.md) | active | 无 | EDY 内部 CR 统计分析，解析 CR 接口 CURL 并自动分页、汇总、校验数据，第一期支持 CR 平均分统计 |
+| SKILL-013 | API Type Generator | [api-type-generator/SKILL.md](./api-type-generator/SKILL.md) | active | Node.js 20+、yaml、typescript | 将 OpenAPI 3.x 转换为统一 IR、接口级自包含 TypeScript 类型和原生 Fetch 请求函数，支持 IR 与 TypeScript 校验 |
