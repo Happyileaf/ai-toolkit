@@ -1,0 +1,70 @@
+{
+  "name": "User API",
+  "version": "1.0.0",
+  "description": "用户相关接口示例",
+  "operations": [
+    {
+      "id": "getUser",
+      "name": "获取用户信息",
+      "description": "根据用户 ID 获取用户信息",
+      "method": "GET",
+      "path": "/users/{id}",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "nullable": false,
+            "description": "用户 ID"
+          },
+          "description": "用户 ID",
+          "provenance": {
+            "certainty": "explicit",
+            "source": {
+              "document": "示例接口文档",
+              "location": "获取用户信息 / 请求参数 / id"
+            }
+          }
+        }
+      ],
+      "responses": [
+        {
+          "statusCode": "200",
+          "description": "成功",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "nullable": false,
+                    "description": "用户 ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "nullable": false,
+                    "description": "用户名称"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "enum": [
+                      { "value": 1, "description": "正常" },
+                      { "value": 2, "description": "禁用" }
+                    ],
+                    "nullable": false,
+                    "description": "用户状态"
+                  }
+                },
+                "required": ["id", "name", "status"]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "schemas": {}
+}
