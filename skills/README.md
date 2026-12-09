@@ -15,6 +15,9 @@
 - technical-content-sanitizer/ - 识别研发资料敏感信息，完成脱敏、审查与公开化重构
 - frontend-requirement-analysis/ - 将复杂 PRD 重构为可追溯的前端需求文档
 - frontend-lite-defect-guard/ - 识别并安全修复前端常见小型缺陷
+- frontend-lite-defect-validator/ - 对已有前端潜在缺陷清单逐项核实并输出一一对应的确认报告
+- edy-cr-statistics/ - EDY 内部 CR 统计分析技能
+- http-api-definition-converter/ - 将多种 HTTP API 文档归一化为统一模型并生成多种目标格式
 
 ## 技能索引
 
@@ -28,5 +31,3 @@
 - 技能触发条件
 - 技能执行逻辑
 - 使用示例
-- frontend-lite-defect-validator/ - 对已有前端潜在缺陷清单逐项核实并输出一一对应的确认报告
-- edy-cr-statistics/ - EDY 内部 CR 统计分析技能，自动解析 CURL、分页采集并统计 CR 平均分
