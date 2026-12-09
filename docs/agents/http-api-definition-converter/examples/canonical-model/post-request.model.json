@@ -1,0 +1,257 @@
+{
+  "modelVersion": "1.0.0",
+  "name": "订单与附件 API",
+  "version": "1.0.0",
+  "docs": {
+    "summary": "POST 接口案例：JSON 请求体与 multipart 表单请求体"
+  },
+  "servers": [
+    { "baseUrl": "https://api.example.com/v1" }
+  ],
+  "schemas": {
+    "CreateOrderRequest": {
+      "type": "object",
+      "description": "创建订单请求体（application/json）",
+      "required": ["productId", "quantity"],
+      "properties": {
+        "productId": {
+          "type": "integer",
+          "format": "int64",
+          "description": "商品 ID"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "购买数量",
+          "constraints": { "minimum": 1, "maximum": 999 }
+        },
+        "couponCode": {
+          "type": "string",
+          "nullable": true,
+          "description": "优惠券码，可不传，也可显式传 null"
+        },
+        "remark": {
+          "type": "string",
+          "description": "订单备注",
+          "constraints": { "maxLength": 200 }
+        }
+      }
+    },
+    "Order": {
+      "type": "object",
+      "description": "订单",
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "integer", "format": "int64", "readOnly": true, "description": "订单 ID，服务端生成" },
+        "status": {
+          "type": "string",
+          "description": "订单状态",
+          "enum": [
+            { "value": "pending", "description": "待支付" },
+            { "value": "paid", "description": "已支付" }
+          ]
+        }
+      }
+    },
+    "AttachmentMetadata": {
+      "type": "object",
+      "description": "附件元信息，multipart 表单与 JSON 两种媒体类型共用的字段结构",
+      "required": ["fileName"],
+      "properties": {
+        "fileName": { "type": "string", "description": "文件名" },
+        "description": { "type": "string", "nullable": true, "description": "附件说明" }
+      }
+    },
+    "Attachment": {
+      "type": "object",
+      "description": "附件",
+      "required": ["attachmentId", "url"],
+      "properties": {
+        "attachmentId": { "type": "string", "description": "附件 ID" },
+        "url": { "type": "string", "format": "uri", "description": "下载地址" }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "description": "错误结构",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "integer", "description": "错误码" },
+        "message": { "type": "string", "description": "错误信息" }
+      }
+    }
+  },
+  "operations": [
+    {
+      "id": "createOrder",
+      "name": "创建订单",
+      "docs": {
+        "summary": "创建订单",
+        "description": "纯 JSON 请求体的 POST 接口"
+      },
+      "method": "POST",
+      "path": "/orders",
+      "tags": ["订单管理"],
+      "parameters": [
+        {
+          "name": "Idempotency-Key",
+          "in": "header",
+          "required": false,
+          "schema": { "type": "string" },
+          "description": "幂等键，防止重复下单"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "description": "订单创建信息",
+        "content": [
+          {
+            "contentType": "application/json",
+            "schema": { "$ref": "#/schemas/CreateOrderRequest" },
+            "examples": [
+              {
+                "name": "normal",
+                "summary": "常规下单",
+                "value": {
+                  "productId": 2001,
+                  "quantity": 2,
+                  "couponCode": null,
+                  "remark": "尽快发货"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "statusCode": 201,
+          "description": "创建成功",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Order" }
+            }
+          ]
+        },
+        {
+          "statusCode": 400,
+          "description": "参数校验失败",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Error" }
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "certainty": "explicit",
+        "source": { "document": "订单接口文档.md", "location": "创建订单" }
+      }
+    },
+    {
+      "id": "uploadUserAttachment",
+      "name": "上传用户附件",
+      "docs": {
+        "summary": "上传附件",
+        "description": "multipart/form-data 文件上传；表单字段作为请求体 object schema 的属性表达，不进入 parameters"
+      },
+      "method": "POST",
+      "path": "/users/{userId}/attachments",
+      "tags": ["附件管理"],
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "format": "int64" },
+          "description": "用户 ID"
+        },
+        {
+          "name": "X-Tenant-Id",
+          "in": "header",
+          "required": true,
+          "schema": { "type": "string" },
+          "description": "租户 ID"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "description": "附件文件及元信息，支持 multipart 表单与 JSON 两种媒体类型",
+        "content": [
+          {
+            "contentType": "multipart/form-data",
+            "schema": {
+              "type": "object",
+              "required": ["file", "fileName"],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "format": "binary",
+                  "description": "附件二进制内容，对应表单中的文件字段"
+                },
+                "fileName": { "type": "string", "description": "文件名" },
+                "description": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "附件说明"
+                }
+              }
+            }
+          },
+          {
+            "contentType": "application/json",
+            "schema": {
+              "type": "object",
+              "required": ["fileBase64", "metadata"],
+              "properties": {
+                "fileBase64": {
+                  "type": "string",
+                  "format": "byte",
+                  "description": "Base64 编码的文件内容"
+                },
+                "metadata": { "$ref": "#/schemas/AttachmentMetadata" }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "statusCode": 201,
+          "description": "上传成功",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Attachment" }
+            }
+          ]
+        },
+        {
+          "statusCode": 400,
+          "description": "表单字段缺失或格式错误",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Error" }
+            }
+          ]
+        },
+        {
+          "statusCode": 413,
+          "description": "文件超过大小限制",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Error" }
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "certainty": "explicit",
+        "source": { "document": "附件接口文档.md", "location": "上传用户附件" }
+      }
+    }
+  ]
+}
