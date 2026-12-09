@@ -2,7 +2,7 @@
 
 ## 定位
 
-TypeScript 是 HTTP API Definition Model 的一种表达形式，不是统一模型本身。所有 TypeScript 内容必须从统一模型生成。
+本 Skill 的统一模型结构由 `types/canonical-model.ts` 定义。这里的 TypeScript 输出规范描述的是面向使用者生成的接口类型和请求定义文件；这些产物必须从统一模型生成，不能反过来替代或修改统一模型。
 
 ## 输出内容
 
