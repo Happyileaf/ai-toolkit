@@ -2,6 +2,14 @@
 
 ## 一、统一模型校验
 
+### 权威来源与校验顺序
+
+1. 以 `types/canonical-model.ts` 为唯一模型结构定义来源。
+2. 对 JSON 序列化后的模型使用 `schemas/canonical-model.schema.json` 执行 JSON Schema Draft 2020-12 结构校验。
+3. 再执行本文件中的跨字段语义校验。
+
+JSON Schema 是 TS 模型的运行时校验投影，不得反向成为模型定义来源。修改 TS 类型后，必须同步更新 Schema 和示例。
+
 ### 结构与唯一性
 
 - API 基本信息、operations、schemas 结构完整。

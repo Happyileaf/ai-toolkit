@@ -17,7 +17,7 @@
 - frontend-lite-defect-guard/ - 识别并安全修复前端常见小型缺陷
 - frontend-lite-defect-validator/ - 对已有前端潜在缺陷清单逐项核实并输出一一对应的确认报告
 - edy-cr-statistics/ - EDY 内部 CR 统计分析技能
-- http-api-definition-converter/ - 将多种 HTTP API 文档归一化为统一模型并生成多种目标格式
+- http-api-definition-converter/ - 将多种 HTTP API 文档归一化为统一模型并生成多种目标格式（以 Canonical TypeScript Model 为唯一结构定义来源）
 
 ## 技能索引
 

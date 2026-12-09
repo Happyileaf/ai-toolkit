@@ -1,6 +1,6 @@
 ---
 name: http-api-definition-converter
-description: 将一份或多份不同形式的 HTTP API 接口文档理解并归一化为独立的 HTTP API Definition Model，再从该统一模型生成 TypeScript、OpenAPI 3.1、JSON Schema 或 Markdown 等目标产物。适用于接口文档整理、接口定义标准化、多格式转换及接口类型生成；不适用于 RPC、GraphQL、WebSocket 或消息队列协议。
+description: 将一份或多份不同形式的 HTTP API 接口文档理解并归一化为统一 HTTP API Definition Model，再从该模型生成 TypeScript、OpenAPI 3.1、JSON Schema 或 Markdown 等目标产物。适用于接口文档整理、接口定义标准化、多格式转换及接口类型生成；不适用于 RPC、GraphQL、WebSocket 或消息队列协议。
 ---
 
 # HTTP API Definition Converter
@@ -13,7 +13,7 @@ description: 将一份或多份不同形式的 HTTP API 接口文档理解并归
 
 `原始资料 → 大模型理解与提取 → HTTP API Definition Model → 模型校验 → 目标格式生成 → 输出校验与信息损失报告`
 
-HTTP 接口定义是客观事实；TypeScript、OpenAPI、Java、Go、JSON Schema 和 Markdown 只是这些事实的不同表达。所有输出必须来自同一份统一模型，不得从原始文档直接生成目标产物，也不得以一种输出格式作为另一种输出格式的中间模型。
+**模型结构的唯一规范来源是 `types/canonical-model.ts`。** JSON Schema 是其运行时校验投影，Markdown 仅解释语义。不得另行设计一套与 TS 文件平行的模型定义。
 
 ## 触发场景
 
@@ -34,16 +34,17 @@ HTTP 接口定义是客观事实；TypeScript、OpenAPI、Java、Go、JSON Schem
 
 ## 不可违反的原则
 
-1. **统一模型是唯一中间表示。** 输入归一化为 HTTP API Definition Model；所有目标产物仅由它生成。
-2. **不按字段名称猜类型。** 不得根据名称、上下文习惯或未经证实的示例值补全字段类型。
-3. **示例不等于定义。** 示例值用于说明，不自动构成类型、必填或约束。
-4. **required 与 nullable 独立。** 必填不等于非空；可选不等于可空，禁止互相推断。
-5. **不确定性显式表达。** 无法确定的类型使用 `unknown`，并说明原因；推断必须记录依据。
-6. **保留接口事实。** 参数位置、多个响应状态码、媒体类型、枚举说明、约束、引用和递归关系不得被简化丢弃。
-7. **不静默处理冲突。** 记录来源、冲突内容及影响，不擅自决定哪份文档正确。
-8. **不静默丢失信息。** 目标格式不能表达的内容必须进入信息损失报告，注明原因和替代表达。
-9. **范围可追溯。** 明确本次处理的文档、接口范围、未读取部分和未解决问题。
-10. **最小必要输出。** 按用户指定范围和格式交付，不擅自增加客户端封装、鉴权、错误处理或运行时逻辑。
+1. **统一模型是唯一中间表示。** 所有输入归一化为 HTTP API Definition Model；所有目标产物仅由它生成。
+2. **TS 类型是唯一模型定义。** 严格遵循 `types/canonical-model.ts`，不擅自增加、删除或改名字段；修改模型时先更新 TS，再同步 Schema 和示例。
+3. **不按字段名称猜类型。** 不得根据名称、上下文习惯或未经证实的示例值补全字段类型。
+4. **示例不等于定义。** 示例值用于说明，不自动构成类型、必填或约束。
+5. **required 与 nullable 独立。** 必填不等于非空；可选不等于可空，禁止互相推断。
+6. **不确定性显式表达。** 无法确定的类型使用 `unknown`，并说明原因；推断必须记录依据。
+7. **保留接口事实。** 参数位置、多个响应状态码、媒体类型、枚举说明、约束、引用和递归关系不得被简化丢弃。
+8. **不静默处理冲突。** 记录来源、冲突内容及影响，不擅自决定哪份文档正确。
+9. **不静默丢失信息。** 目标格式不能表达的内容必须进入信息损失报告，注明原因和替代表达。
+10. **范围可追溯。** 明确本次处理的文档、接口范围、未读取部分和未解决问题。
+11. **最小必要输出。** 按用户指定范围和格式交付，不擅自增加客户端封装、鉴权、错误处理或运行时逻辑。
 
 ## 执行流程
 
@@ -53,7 +54,7 @@ HTTP 接口定义是客观事实；TypeScript、OpenAPI、Java、Go、JSON Schem
 - 识别全量接口、指定接口、路径、模块或多份资料中的部分接口。
 - 多份资料应联合理解，注意重复接口、补充说明和相互冲突。
 - 建立资料清单；记录无法读取或仅部分可读的内容。
-- 若用户提供已有统一模型，可将其作为输入模型进行检查或转换，不必重复抽取原始资料。
+- 若用户提供已有统一模型，先检查其 `modelVersion`，再根据 TS 定义和 Schema 判断是否符合当前模型；不必重复抽取原始资料。
 
 ### 2. 理解接口事实
 
@@ -68,24 +69,25 @@ HTTP 接口定义是客观事实；TypeScript、OpenAPI、Java、Go、JSON Schem
 
 ### 3. 构建统一模型
 
-按照 [统一模型规范](references/canonical-model.md) 构建 HTTP API Definition Model。
+先读取 [Canonical TypeScript Model](types/canonical-model.ts)，严格按其中的 `ApiDefinition`、`Operation`、`Schema` 等类型构建模型。
 
-- 所有接口使用统一结构。
-- 相同语义使用相同模型表达。
+- 所有接口使用同一套类型结构。
 - Operation 以明确的 HTTP Method + Path 表示。
 - 请求参数必须保留 path/query/header/cookie 位置。
 - 一个 Operation 的不同 Response 按状态码分别建模。
 - Schema 支持嵌套、数组、联合/交叉类型、引用和递归引用。
 - 保留字段约束、描述、示例、废弃信息及来源元数据。
+- 不得以本 Skill 的文字说明代替 TS 类型文件作为字段依据。
 
 ### 4. 校验统一模型
 
-按照 [模型校验规范](references/validation.md) 检查模型完整性和不变量。重点检查接口唯一性、路径参数对应关系、Schema 引用、响应集合、约束适用类型和溯源字段。
+先使用 [JSON Schema](schemas/canonical-model.schema.json) 对序列化后的模型执行 Draft 2020-12 结构校验，再按照 [模型校验规范](references/validation.md) 检查跨字段语义不变量。
 
-存在问题时：
-- 可确定修复且不改变语义的结构问题：修正并记录。
+- 结构校验失败：修复符合 TS 定义的结构问题，不得通过删除事实字段来规避错误。
+- 语义校验失败：记录具体接口、字段和违反的规则。
 - 信息不足或存在冲突：标记问题，必要时请求确认。
 - 不允许为了通过校验而猜测或补造接口事实。
+- JSON Schema 无法表达的业务不变量必须继续执行语义校验，不能因结构校验通过而跳过。
 
 ### 5. 确定并生成目标格式
 
@@ -123,8 +125,11 @@ HTTP 接口定义是客观事实；TypeScript、OpenAPI、Java、Go、JSON Schem
 
 按任务需要渐进读取，不必每次加载全部文件：
 
-- [统一模型与语义](references/canonical-model.md)
+- [Canonical TypeScript Model](types/canonical-model.ts)（唯一结构定义来源）
+- [JSON Schema](schemas/canonical-model.schema.json)（运行时结构校验）
+- [统一模型语义说明](references/canonical-model.md)
 - [理解、归一化与转换工作流](references/conversion-workflow.md)
 - [TypeScript 输出规范](references/typescript.md)
 - [OpenAPI、JSON Schema 与 Markdown 输出规范](references/output-formats.md)
 - [模型与输出校验](references/validation.md)
+- [模型实例示例](examples/)

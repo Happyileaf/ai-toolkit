@@ -1,0 +1,258 @@
+{
+  "modelVersion": "1.0.0",
+  "name": "用户管理 API",
+  "version": "1.0.0",
+  "docs": {
+    "summary": "用户管理接口",
+    "description": "包含用户查询与创建两个 HTTP 接口"
+  },
+  "servers": [
+    {
+      "baseUrl": "https://api.example.com/v1",
+      "description": "从文档示例请求中识别"
+    }
+  ],
+  "schemas": {
+    "User": {
+      "type": "object",
+      "description": "用户信息",
+      "required": ["id", "name", "status"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64",
+          "readOnly": true,
+          "description": "用户 ID，服务端生成",
+          "provenance": {
+            "certainty": "explicit",
+            "source": { "document": "user-api.md", "location": "获取用户信息 / 用户结构字段" }
+          }
+        },
+        "name": {
+          "type": "string",
+          "description": "用户名称",
+          "constraints": { "minLength": 1, "maxLength": 50 }
+        },
+        "nickname": {
+          "type": "string",
+          "nullable": true,
+          "description": "昵称"
+        },
+        "status": {
+          "type": "integer",
+          "description": "用户状态",
+          "enum": [
+            { "value": 1, "description": "正常" },
+            { "value": 2, "description": "禁用" }
+          ]
+        },
+        "age": {
+          "type": "integer",
+          "description": "年龄",
+          "constraints": { "minimum": 0, "maximum": 150 }
+        },
+        "roles": {
+          "type": "array",
+          "description": "角色列表",
+          "items": { "$ref": "#/schemas/Role" }
+        },
+        "department": {
+          "$ref": "#/schemas/Department",
+          "description": "所属部门"
+        },
+        "extInfo": {
+          "type": "unknown",
+          "description": "扩展信息",
+          "provenance": {
+            "certainty": "unknown",
+            "source": { "document": "user-api.md", "location": "获取用户信息 / 用户结构字段 / extInfo" },
+            "unknownReason": "原文仅给出示例 {\"level\":\"A\"}，未声明字段结构；按规则不得依据示例值推断类型"
+          }
+        }
+      }
+    },
+    "Role": {
+      "type": "object",
+      "description": "角色",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "integer", "description": "角色 ID" },
+        "name": { "type": "string", "description": "角色名称" }
+      }
+    },
+    "Department": {
+      "type": "object",
+      "description": "部门（递归结构）",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "integer", "description": "部门 ID" },
+        "name": { "type": "string", "description": "部门名称" },
+        "children": {
+          "type": "array",
+          "description": "子部门",
+          "items": { "$ref": "#/schemas/Department" }
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "description": "错误结构",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "integer", "description": "错误码" },
+        "message": { "type": "string", "description": "错误信息" }
+      }
+    },
+    "CreateUserRequest": {
+      "type": "object",
+      "description": "创建用户请求体",
+      "required": ["name", "password"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "用户名称",
+          "constraints": { "maxLength": 50 }
+        },
+        "password": {
+          "type": "string",
+          "writeOnly": true,
+          "description": "密码，仅入参，不会出现在响应中"
+        },
+        "email": {
+          "type": "string",
+          "nullable": true,
+          "description": "邮箱"
+        }
+      }
+    }
+  },
+  "operations": [
+    {
+      "id": "getUser",
+      "name": "获取用户信息",
+      "docs": {
+        "summary": "获取用户信息",
+        "description": "根据用户 ID 获取用户信息"
+      },
+      "method": "GET",
+      "path": "/users/{id}",
+      "tags": ["用户管理"],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "format": "int64" },
+          "description": "用户 ID",
+          "example": 1001
+        },
+        {
+          "name": "includeStats",
+          "in": "query",
+          "required": false,
+          "schema": { "type": "boolean", "default": false },
+          "description": "是否返回统计信息"
+        }
+      ],
+      "responses": [
+        {
+          "statusCode": 200,
+          "description": "返回用户信息",
+          "headers": [
+            {
+              "name": "X-Request-Id",
+              "required": false,
+              "schema": { "type": "string" },
+              "description": "请求追踪 ID"
+            }
+          ],
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/User" },
+              "examples": [
+                {
+                  "name": "success",
+                  "summary": "成功示例",
+                  "value": {
+                    "id": 1001,
+                    "name": "张三",
+                    "nickname": null,
+                    "status": 1,
+                    "roles": [{ "id": 10, "name": "管理员" }]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "statusCode": 404,
+          "description": "用户不存在",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Error" }
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "certainty": "explicit",
+        "source": { "document": "user-api.md", "location": "1. 获取用户信息" }
+      }
+    },
+    {
+      "id": "createUser",
+      "name": "创建用户",
+      "docs": {
+        "summary": "创建用户",
+        "description": "创建一个新用户，成功后返回用户信息"
+      },
+      "method": "POST",
+      "path": "/users",
+      "tags": ["用户管理"],
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "description": "用户创建信息",
+        "content": [
+          {
+            "contentType": "application/json",
+            "schema": { "$ref": "#/schemas/CreateUserRequest" }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "statusCode": 201,
+          "description": "创建成功，返回用户信息",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/User" }
+            }
+          ]
+        },
+        {
+          "statusCode": 400,
+          "description": "参数校验失败",
+          "content": [
+            {
+              "contentType": "application/json",
+              "schema": { "$ref": "#/schemas/Error" }
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "certainty": "explicit",
+        "source": { "document": "user-api.md", "location": "2. 创建用户" }
+      }
+    }
+  ],
+  "provenance": {
+    "certainty": "inferred",
+    "inferenceBasis": "servers.baseUrl 来自文档中的示例请求，文档未单独声明服务地址章节"
+  }
+}
