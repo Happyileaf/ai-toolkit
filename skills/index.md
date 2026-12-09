@@ -16,3 +16,4 @@
 | SKILL-010 | Frontend Lite Defect Guard | [frontend-lite-defect-guard/SKILL.md](./frontend-lite-defect-guard/SKILL.md) | active | 无 | 识别并安全修复前端常见小型缺陷，默认先完成检查并报告，再经确认修复 |
 | SKILL-011 | Frontend Lite Defect Validator | [frontend-lite-defect-validator/SKILL.md](./frontend-lite-defect-validator/SKILL.md) | active | 无 | 对已有前端潜在缺陷清单进行独立、逐项核实，过滤有充分反证的误报，并输出严格一一对应的确认报告 |
 | SKILL-012 | EDY CR Statistics | [edy-cr-statistics/SKILL.md](./edy-cr-statistics/SKILL.md) | active | 无 | EDY 内部 CR 统计分析，解析 CR 接口 CURL 并自动分页、汇总、校验数据，第一期支持 CR 平均分统计 |
+| SKILL-013 | HTTP API Definition Converter | [http-api-definition-converter/SKILL.md](./http-api-definition-converter/SKILL.md) | active | 无 | 将多来源 HTTP API 文档归一化为独立的 API IR，并从统一模型生成 TypeScript、OpenAPI 3.1、JSON Schema 等格式 |

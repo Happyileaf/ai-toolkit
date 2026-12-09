@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- 新增 http-api-definition-converter：以 HTTP API Definition Model 为唯一中间模型，支持多来源 HTTP 接口文档理解、语义归一化、溯源、不确定性处理，以及 TypeScript、OpenAPI 3.1、JSON Schema 输出与信息损失检查。
 - 新增 edy-cr-statistics：EDY 内部 CR 统计分析技能，支持 CURL 解析、自动分页、数据汇总去重与完整性校验，第一期实现 CR 平均分统计，并预留统计指标扩展架构。
 - 将 frontend-requirement-analysis 的主入口、执行规范、分析模板和输出模板统一改为中文表达；保留 Skill 标识、字段名、枚举值、代码标识及必要专业术语的英文形式。
 - 完成 frontend-requirement-analysis：基于 OpenAI 官方 skill-creator 流程完善执行工作流、references、分析与输出模板、三层追溯和质量检查；从设计阶段升级为可用版本。
