@@ -37,19 +37,18 @@
 
 ## 请求函数约定
 
-统一使用原生 `fetch`，只表达接口定义的 HTTP Method 和 Path。
+统一使用原生 `fetch`，生成可直接调用的请求函数。
 
-请求参数只用于提供业务参数的 TypeScript 类型约束，由上游调用方提前处理。请求函数不负责：
-- Path 参数替换。
-- Query 参数拼接。
-- 请求体序列化。
-- Header 和鉴权处理。
-- 响应数据解析。
-- 错误处理。
+`params` 包含该 Operation 所需的全部业务变量（path、query、header、cookie 参数及请求体字段），并由生成的 Params 接口约束类型；调用方只需传入符合类型要求的对象。函数内部完整定义这些变量的消费方式：
 
-不额外提供 init 参数，不增加额外 RequestInit 参数，不对上游已经处理好的参数进行二次加工。返回类型统一为 `Promise<Response>`。
+- Path 参数：用模板字符串完成替换，如 `` `/users/${params.id}` ``，不得保留 `{id}` 形式的路径占位符。
+- Query 参数：在函数内拼接到 URL；可选参数条件拼接，避免出现 `undefined`。
+- Header / Cookie 参数：通过 fetch 的 `headers` 选项传入。
+- Request Body：按媒体类型在函数内构造请求体，如 `application/json` 使用 `JSON.stringify` 并设置对应 Content-Type，`multipart/form-data` 使用 `FormData`。
 
-示例：
+函数不负责响应数据解析和错误处理，返回类型统一为 `Promise<Response>`；不额外提供 init 或 RequestInit 参数。鉴权等横切能力的获取不在统一模型范围内，但若其以 header/cookie 参数形式被建模，仍按上述规则从 params 读取。
+
+示例一：GET 请求，Path 与可选 Query 均在函数内消费。
 
 ```typescript
 /**
@@ -58,6 +57,9 @@
 export interface GetUserParams {
   /** 用户 ID */
   id: number;
+
+  /** 是否返回统计信息 */
+  includeStats?: boolean;
 }
 
 /**
@@ -84,13 +86,50 @@ export interface GetUserResponse {
 export function getUser(
   params: GetUserParams
 ): Promise<Response> {
-  return fetch('/users/{id}', {
+  const query = params.includeStats === undefined
+    ? ''
+    : `?includeStats=${params.includeStats}`;
+
+  return fetch(`/users/${params.id}${query}`, {
     method: 'GET',
   });
 }
 ```
 
-示例中的 params 只承担类型约束用途，不应为了“真正发起请求”而擅自加入 path/query/body/header 处理。
+示例二：POST 请求，请求体在函数内按媒体类型序列化。
+
+```typescript
+/**
+ * 创建用户
+ */
+export interface CreateUserParams {
+  /** 用户名称 */
+  name: string;
+
+  /** 密码，仅入参 */
+  password: string;
+
+  /** 邮箱，可不传，也可显式传 null */
+  email?: string | null;
+}
+
+/**
+ * 创建用户
+ */
+export function createUser(
+  params: CreateUserParams
+): Promise<Response> {
+  return fetch('/users', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(params),
+  });
+}
+```
+
+示例中的 params 是函数内唯一的数据来源：Path 替换、Query 拼接、Header/Cookie 传递和请求体序列化都在函数内直接读取 params 完成；响应解析与错误处理不纳入请求函数。
 
 ## 输出检查
 
@@ -102,6 +141,6 @@ export function getUser(
 - 每个状态码和响应结构。
 - 枚举值及说明、字段注释和约束。
 - 自包含要求及无跨接口 import。
-- 请求函数遵守 fetch 约定且返回 Promise<Response>。
+- 请求函数遵守 fetch 约定，path/query/header/cookie 参数与请求体均在函数内从 params 读取并完成消费，且返回 Promise<Response>。
 
 无法在 TypeScript 中直接表达的 HTTP 语义，应在转换报告中说明，而不是在代码中虚构运行时行为。
