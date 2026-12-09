@@ -53,10 +53,10 @@
 先校验统一模型，再识别用户要求的输出格式。若需要多种格式，每一种都独立从同一模型生成，不允许 TypeScript → OpenAPI 或 OpenAPI → TypeScript 作为转换链路。
 
 目标格式规范：
-- TypeScript：references/typescript.md
-- OpenAPI 3.1：references/openapi.md
-- JSON Schema：references/json-schema.md
-- Markdown：references/markdown.md
+- TypeScript：output-formats/typescript.md
+- OpenAPI 3.1：output-formats/openapi.md
+- JSON Schema：output-formats/json-schema.md
+- Markdown：output-formats/markdown.md
 
 ## 6. 输出目录与文件
 
