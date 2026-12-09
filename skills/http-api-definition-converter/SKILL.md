@@ -94,9 +94,13 @@ description: 将一份或多份不同形式的 HTTP API 接口文档理解并归
 根据用户明确指定的格式读取对应规范：
 
 - TypeScript： [typescript.md](references/typescript.md)
-- OpenAPI 3.1、JSON Schema、Markdown： [output-formats.md](references/output-formats.md)
+- OpenAPI 3.1： [openapi.md](references/openapi.md)
+- JSON Schema： [json-schema.md](references/json-schema.md)
+- Markdown： [markdown.md](references/markdown.md)
 
 多个目标格式必须分别从同一份统一模型生成。若用户要求仅输出统一模型，则在模型校验后即可交付。
+
+扩展其他格式（如 Java、Go）时必须：定义从统一模型到目标格式的字段映射；说明无法直接表达的语义；明确文件组织和命名策略；定义生成后逐项对照的质量检查；不修改 HTTP API Definition Model，也不依赖其他输出格式作为中间结果。
 
 ### 6. 校验输出与信息损失
 
@@ -130,6 +134,8 @@ description: 将一份或多份不同形式的 HTTP API 接口文档理解并归
 - [统一模型语义说明](references/canonical-model.md)
 - [理解、归一化与转换工作流](references/conversion-workflow.md)
 - [TypeScript 输出规范](references/typescript.md)
-- [OpenAPI、JSON Schema 与 Markdown 输出规范](references/output-formats.md)
+- [OpenAPI 3.1 输出规范](references/openapi.md)
+- [JSON Schema 输出规范](references/json-schema.md)
+- [Markdown 输出规范](references/markdown.md)
 - [模型与输出校验](references/validation.md)
 - [模型实例示例](examples/)

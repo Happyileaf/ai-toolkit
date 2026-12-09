@@ -54,7 +54,9 @@
 
 目标格式规范：
 - TypeScript：references/typescript.md
-- OpenAPI 3.1、JSON Schema、Markdown：references/output-formats.md
+- OpenAPI 3.1：references/openapi.md
+- JSON Schema：references/json-schema.md
+- Markdown：references/markdown.md
 
 ## 6. 输出目录与文件
 
